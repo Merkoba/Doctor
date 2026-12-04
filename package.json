@@ -1,6 +1,7 @@
 {
 	"name": "doctormake",
-	"version": "1.4.5",
+	"version": "2.0.0",
+	"description": "A simple one-page documentation generator using XML syntax",
 	"main": "doctor.js",
 	"scripts": {
 		"test": "echo \"Error: No test specified\" && exit 1"
@@ -12,21 +13,19 @@
 		"template"
 	],
 	"author": "Merkoba <merkoba@airmail.cc>",
-	"license": "Apache 2.0",
+	"license": "Apache-2.0",
 	"bin": {
 		"doctormake": "./doctor.js"
 	},
-	"repository": 
-	{
+	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/Merkoba/Doctor.git"
 	},
-	"bugs": 
-	{
+	"bugs": {
 		"url": "https://github.com/Merkoba/Doctor/issues"
 	},
 	"homepage": "https://merkoba.github.io/Doctor/",
 	"dependencies": {
-		"cheerio": "~1.0.0-rc.2"
+		"cheerio": "^1.0.0"
 	}
 }
