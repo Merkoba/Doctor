@@ -578,6 +578,9 @@ function make_section_slug(name)
 
 function replace_linebreaks(s)
 {
+	// Normalize indentation around newlines and allow at most one empty line between content.
+	s = s.replace(/[ \t]*\n[ \t]*/g, "\n")
+	s = s.replace(/\n{3,}/g, "\n\n")
 	return s.replace(/\n/g, "<br>")
 }
 

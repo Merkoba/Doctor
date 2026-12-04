@@ -9,7 +9,7 @@ A simple, lightweight one-page documentation generator that turns an XML source 
 ## Features
 
 - **Single-file output** — bundles all HTML, CSS, and JavaScript into one portable `.html` file with no external assets required.
-- **Full HTML support** — write plain text (line breaks are preserved automatically) or embed any HTML inside sections and descriptions.
+- **Full HTML support** — write plain text (single line breaks are preserved, and multiple blank lines collapse to at most one empty line) or embed any HTML inside sections and descriptions.
 - **Built-in code blocks** — `<xcodex>` automatically escapes HTML tags and normalizes indentation for both inline and multi-line code samples.
 - **Searchable slide-out sidebar** — click the colored left edge (or press `Esc`) to open the section drawer and filter by section title or body text.
 - **Keyboard navigation** — navigate search results with `↑` / `↓`, jump with `Enter`, and reset or close with `Esc`.
@@ -122,8 +122,8 @@ All configuration and content blocks use `<doc ...>...</doc>` tags:
 | --- | --- | --- |
 | `<doc title>` | Sets the HTML `<title>` in `<head>`. Falls back to `<doc header>` if omitted. | `""` |
 | `<doc header>` | Main page heading (`<h1>`) and sidebar header. | `""` |
-| `<doc description>` | Intro text displayed below the header. Supports HTML and preserves line breaks. | `""` |
-| `<doc section name='...'>` | Defines a documentation section with a heading, anchor link, and sidebar entry. Supports HTML and preserves line breaks. | — |
+| `<doc description>` | Intro text displayed below the header. Supports HTML; preserves line breaks (at most one empty line). | `""` |
+| `<doc section name='...'>` | Defines a documentation section with a heading, anchor link, and sidebar entry. Supports HTML; preserves line breaks (at most one empty line). | — |
 | `<doc theme>` | Accent color (any valid CSS color) for the left bar, sidebar, links, and footer. Dark or medium tones are recommended for contrast. | `#757593` |
 | `<doc footer>` | Footer content at the bottom of the page. Supports HTML. Omitted if empty. | `""` |
 | `<doc favicon>` | URL or data URI for the page favicon. | Built-in icon |

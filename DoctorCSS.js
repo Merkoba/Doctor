@@ -337,7 +337,7 @@ module.exports.generate = function(options)
 		.doctor_code_block
 		{
 			display: block;
-			margin: 1rem 0;
+			margin: 1.15rem 0;
 			padding: 0.95rem 1.2rem;
 			overflow-x: auto;
 			max-width: 100%;
