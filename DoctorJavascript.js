@@ -656,7 +656,7 @@ module.exports.generate = function(options)
 
 				n += 1
 
-				if(n > 15)
+				if(n > 11)
 				{
 					clearInterval(Doctor.feedback_timers[id])
 					delete Doctor.feedback_timers[id]
