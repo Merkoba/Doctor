@@ -34,6 +34,26 @@ cd Doctor
 npm install
 ```
 
+### Via Nix (Flakes)
+
+Run `doctormake` directly without installing Node or npm dependencies globally:
+
+```bash
+nix run . -- input.xml output.html
+```
+
+Or use the included wrapper script:
+
+```bash
+./run_nix.sh input.xml output.html
+```
+
+To enter a development shell with Node.js:
+
+```bash
+nix develop
+```
+
 ## Usage
 
 Generate an HTML file from your XML source:
