@@ -139,7 +139,7 @@ Wrap inline commands or multi-line snippets in `<xcodex>...</xcodex>`:
 
 - Angle brackets (`<` and `>`) and nested `<xcodex>` pairs inside `<xcodex>` are automatically escaped so HTML/XML and comparison operators render literally.
 - Common leading indentation is automatically stripped from multi-line blocks while preserving relative indentation.
-- Single-line `<xcodex>` tags render inline; multi-line `<xcodex>` tags render as scrollable code blocks.
+- Placed on its own line (single-line or multi-line), `<xcodex>` renders as a scrollable code block; placed inside a sentence, it renders inline.
 
 ## Navigation & Shortcuts
 

@@ -226,6 +226,12 @@
 	It will try to autoescape tags inside &lt;xcodex&gt; as much as possible.
 	But some cases require manual escape, like unclosed &lt;xcodex&gt; tags.
 	Which shouldn't be a problem since &lt;xcodex&gt; is not a common tag.
+
+	When placed on its own line (single-line or multi-line), it renders as a scrollable code block:
+
+	<xcodex>const greet = (name) => name.length > 0 ? `Hello, ${name}!` : "Hello!"</xcodex>
+
+	When placed inside a sentence, such as <xcodex>doctormake input.xml output.html</xcodex>, it renders inline.
 </doc>
 
 <doc section name='Installation'>

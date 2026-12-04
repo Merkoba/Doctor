@@ -117,11 +117,11 @@ function get_elements(fcontent)
 		let raw_html = $(this).html() || ""
 		raw_html = raw_html.replace(/</g, "&lt;").replace(/>/g, "&gt;")
 		let fixed = fix_code_sample(raw_html)
-		let is_multiline = fixed.includes("\n")
+		let is_block = fixed.includes("\n") || (starts_on_own_line(this) && ends_on_own_line(this))
 		let h = dummy_space(fixed)
 		let ns
 
-		if(is_multiline)
+		if(is_block)
 		{
 			ns = `<div class='doctor_code_sample doctor_code_block'><pre><code>${h}</code></pre></div>`
 		}
@@ -579,6 +579,62 @@ function make_section_slug(name)
 function replace_linebreaks(s)
 {
 	return s.replace(/\n/g, "<br>")
+}
+
+function starts_on_own_line(node)
+{
+	let prev = node.prev
+
+	while(prev)
+	{
+		if(prev.type === "text")
+		{
+			if(prev.data.includes("\n"))
+			{
+				return /\n[ \t]*$/.test(prev.data)
+			}
+
+			if(/^[ \t]*$/.test(prev.data))
+			{
+				prev = prev.prev
+				continue
+			}
+
+			return false
+		}
+
+		return prev.name === "br" || prev.name === "div" || prev.name === "p" || prev.name === "hr"
+	}
+
+	return true
+}
+
+function ends_on_own_line(node)
+{
+	let next = node.next
+
+	while(next)
+	{
+		if(next.type === "text")
+		{
+			if(next.data.includes("\n"))
+			{
+				return /^[ \t]*\n/.test(next.data)
+			}
+
+			if(/^[ \t]*$/.test(next.data))
+			{
+				next = next.next
+				continue
+			}
+
+			return false
+		}
+
+		return next.name === "br" || next.name === "div" || next.name === "p" || next.name === "hr"
+	}
+
+	return true
 }
 
 function clean_block_linebreaks(s)

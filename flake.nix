@@ -19,7 +19,7 @@
           pname = pkgJson.name;
           version = pkgJson.version;
           src = pkgs.lib.cleanSource ./.;
-          npmDepsHash = "sha256-+MzEFrDuHva5u7ENa9lnl3hw8cvqJwkAQK8JCnVq9xI=";
+          npmDepsHash = "sha256-0B+PtYhvp+pnI9ucpha2L4qypZP2Kkxx4nmI5RI4EnY=";
           dontNpmBuild = true;
 
           meta = with pkgs.lib; {
